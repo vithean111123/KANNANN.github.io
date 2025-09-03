@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="./web2.css"> -->
+    <style>
+        * {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #e0eafc, #cfdef3);
+  color: #111;
+}
+
+/* ===== NAVBAR ===== */
+.container > nav {
+  width: 100%;
+  height: 100px;
+  background: rgba(5, 5, 120, 0.9);
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.container > nav > .title h1 {
+  color: #fff;
+  font-size: 45px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.container > nav > .menu ul {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.container > nav > .menu ul li a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.container > nav > .menu ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  left: 0;
+  bottom: -6px;
+  background: #fff;
+  transition: width 0.4s ease;
+  border-radius: 4px;
+}
+
+.container > nav > .menu ul li a:hover {
+  color: #00f7ff;
+}
+
+.container > nav > .menu ul li a:hover::after {
+  width: 100%;
+}
+
+/* ===== HOME ===== */
+.container > .home {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #89f7fe, #66a6ff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  color: #111;
+  padding: 40px;
+}
+
+.container > .home h2 {
+  font-size: 80px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #050578, #00f7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+.container > .home h3 {
+  font-size: 32px;
+  color: #222;
+  animation: fadeUp 1s ease forwards;
+}
+
+.container > .home p {
+  font-size: 22px;
+  max-width: 800px;
+  line-height: 1.6;
+  animation: fadeUp 1.3s ease forwards;
+}
+
+.container > .home a {
+  margin-top: 30px;
+  padding: 18px 40px;
+  border-radius: 40px;
+  background: #fff;
+  border: none;
+  font-size: 20px;
+  font-weight: 600;
+  color: #050578;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: all 0.4s ease;
+}
+
+.container > .home a:hover {
+  background: #050578;
+  color: #fff;
+  transform: translateY(-5px) scale(1.05);
+}
+
+/* ===== ABOUT ===== */
+.container > .about {
+  width: 100%;
+  padding: 100px 10%;
+  background: #fff;
+  text-align: center;
+}
+
+.container > .about p:first-of-type {
+  font-size: 70px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.container > .about .content {
+  margin-top: 50px;
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.container > .about .img img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  transition: transform 0.4s;
+}
+
+.container > .about .img img:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.container > .about .detail {
+  max-width: 700px;
+  text-align: left;
+}
+
+.container > .about .detail p {
+  font-size: 22px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.container > .about .detail .list-btn button {
+  padding: 15px 25px;
+  border-radius: 30px;
+  border: none;
+  margin: 10px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #66a6ff, #89f7fe);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.container > .about .detail .list-btn button:hover {
+  transform: translateY(-5px);
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+}
+
+/* ===== PORTFOLIO ===== */
+.container > .portfolio {
+  width: 100%;
+  padding: 100px 10%;
+  background: linear-gradient(135deg, #f9f9f9, #dfe9f3);
+  text-align: center;
+}
+
+.container > .portfolio p:first-of-type {
+  font-size: 70px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.container > .portfolio .list-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 80px;
+  justify-content: center;
+}
+
+.container > .portfolio .card {
+  width: 350px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.container > .portfolio .card:hover {
+  transform: translateY(-10px) scale(1.03);
+}
+
+.container > .portfolio .card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.container > .portfolio .card p {
+  padding: 20px;
+  font-size: 20px;
+}
+
+.container > .portfolio .card .list-btn {
+  margin: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.container > .portfolio .card .list-btn button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #050578;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.container > .portfolio .card .list-btn button:hover {
+  background: #00f7ff;
+  color: #000;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 768px) {
+  .container > nav {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+  }
+  .container > nav > .menu ul {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .container > .home h2 {
+    font-size: 50px;
+  }
+  .container > .about p:first-of-type,
+  .container > .portfolio p:first-of-type {
+    font-size: 40px;
+  }
+}
+
+    </style>
+</head>
+<body>
+     <div class="container">
+     <nav>
+         <div class="title"><h1>Personal Shape</h1></div>
+         <div class="menu">
+         <ul>
+             <li><a href="#h">HOME</a></li>
+             <li><a href="#a">ABOUT</a></li>
+             <li><a href="#p">PORTFOLIO</a></li>
+             <li><a href="#c">CONTACT</a></li>
+         </ul>
+     </div>
+     </nav>
+     <!-- home -->
+     <div id="h" class="home">
+        <img src="https://static01.nyt.com/images/2021/02/28/business/02Techfix-illo/01Techfix-illo-superJumbo.gif" alt="">
+         <h3>Creative Designer</h3>   
+         <h2>Transforming Ideas</h2>
+         <h2>Into Beautiful</h2>
+         <h2>Experiences</h2>
+         <p>I craft digital experiences that captivate, engage, and </p>
+         <p>inspire through thoughtful design and innovative solutions</p>
+         <a href="#p">Explore My Work</a>
+     </div>
+     <!-- about -->
+     <div id="a" class="about">
+        <div style="width: 100px; height: 200px; background-color: aliceblue;"></div>
+        <p style="color:rgb(0,0,0); text-align: center; font-size: 150px; padding-top: 100px;"> 
+            About Me
+        </p>
+        <hr style="margin: 0 auto; background-color: black; border-radius: 20px;"
+         width="200px"
+         size="20px"
+        />
+        <div class="content">
+            <div class="img"></div>
+                    <img src="https://static01.nyt.com/images/2021/02/28/business/02Techfix-illo/01Techfix-illo-superJumbo.gif" alt="">
+                 </div>
+             </div>
+             <div class="detail">
+                <p style="font-size: 100px;">Passionate about creating meaningful</p>
+                <p style="font-size: 100px;">digital experiences</p> 
+                 <p style="font-size: 50px;"> With over 5 years of experience in digital design,
+                I specialize in creating user-centered solutionsthat bridge the gap between functionality and aesthetics.
+                 My approach combines strategicthinking with creative execution to deliver impactful results.
+                 </p>
+                 <br/>
+                 <p style="font-size: 50px;"> 
+                 I believe that great design is not just about how it looks, but how it works and how it makes people feel.
+                  Every project is an opportunity to solve problems and create connections that matter.
+                 </p>
+                 <br />
+                <p style="font-size: 50px;"> 
+                 When I'm not designing, you'll find me exploring new technologies,
+                  sketching ideas, or seeking inspiration in nature and architecture.
+                </p>
+                <br />
+             <div class="list-btn">
+                 <button>UI/UX Design</button> 
+                 <button>Web Development</button>
+                 <button>Brand Identity</button>
+                 <button>Motion Graphics</button>
+                 <button>Prototyping</button>
+                 <button>Design Systems</button>
+                </div>
+            </div>
+        </div>
+     </div>
+     <!-- portfolio -->
+     <div id="p" class="portfolio">
+         <div style="width: 100%; height: 200px; background-color: aliceblue;"></div>
+         <p style="color: black; text-align: center;font-size: 150px;padding-top: 100px;">
+          Featured Work
+         </p>
+         <hr style="margin: 0 auto; background-color: black;border-radius: 20px;" width="200px" size="20px">
+         <div class="list-card">
+             <div class="card">
+                <div class="box"></div>
+                <img src="" alt="">
+                    <p style="padding: 20px 30px;color: black;font-size: 50px;font-weight: bold;">
+                    E-commerce Platform</p>
+                    <p style="padding: 20px 30px;font-size: 30px;color: gray;">
+                        A modern, responsive e-commerce solution with 
+                        focus on user experience and conversion 
+                        optimization. Built with scalability and 
+                        performance in mind.</p>
+                        <div class="list-btn">
+                            <button>React</button>
+                            <button>Node.js</button>
+                            <button>MongoDB</button>
+                            <button>Stripe</button>
+                        </div>
+                    </div>
+                </div>
+                 <div class="list-card">
+                    <div class="card">
+                        <div class="box"></div>
+                        <img src="" alt="">
+             <p style="padding: 20px 30px;color: black;font-size: 50px;font-weight: bold;">
+                    E-commerce Platform</p>
+                    <p style="padding: 20px 30px;font-size: 30px;color: gray;">
+                        A modern, responsive e-commerce solution with 
+                        focus on user experience and conversion 
+                        optimization. Built with scalability and 
+                        performance in mind.</p>
+                        <div class="list-btn">
+                            <button>React</button>
+                            <button>Node.js</button>
+                            <button>MongoDB</button>
+                            <button>Stripe</button>
+                        </div>
+                    </div>
+                </div>
+                 <div class="list-card">
+                    <div class="card">
+                        <div class="box"></div>
+                        <img src="" alt="">
+                         <p style="padding: 20px 30px;color: black;font-size: 50px;font-weight: bold;">
+                    E-commerce Platform</p>
+                    <p style="padding: 20px 30px;font-size: 30px;color: gray;">
+                        A modern, responsive e-commerce solution with 
+                        focus on user experience and conversion 
+                        optimization. Built with scalability and 
+                        performance in mind.</p>
+                        <div class="list-btn">
+                            <button>React</button>
+                            <button>Node.js</button>
+                            <button>MongoDB</button>
+                            <button>Stripe</button>
+                        </div>
+                    </div>
+                </div>
+                 <div class="list-card">
+                    <div class="card">
+                        <div class="box"></div>
+                        <img src="" alt="">
+                        E-commerce Platform</p>
+                    <p style="padding: 20px 30px;font-size: 30px;color: gray;">
+                        A modern, responsive e-commerce solution with 
+                        focus on user experience and conversion 
+                        optimization. Built with scalability and 
+                        performance in mind.</p>
+                        <div class="list-btn">
+                            <button>React</button>
+                            <button>Node.js</button>
+                            <button>MongoDB</button>
+                            <button>Stripe</button>
+                        </div>
+                    </div>
+                </div>
+ </body>
+</html>
